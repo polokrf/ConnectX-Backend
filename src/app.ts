@@ -3,6 +3,7 @@ import cors from "cors"
 import cookieParser from 'cookie-parser';
 import notFoundRouter from './middlewares/not.found.router';
 import globalErrorHandler from './middlewares/global.error.handler';
+import { authRouter } from './modules/auth/auth.route';
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use(globalErrorHandler);
 
 
 
+app.use('/api/v1/auth',authRouter)
 
 
 app.get('/', (req, res) => {
